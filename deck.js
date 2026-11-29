@@ -216,13 +216,31 @@ slide('완성 · 졸업 축하 영상', '4단계 완성', '', () => {
   </div></div>`;
 });
 
+// ── 대본부터 한 번에: 텍스트로 비디오 만들기 (브루 4.9.2 화면, 2026-11-29)
+const uiShot = (file, name, note, tag = '실제 화면') => { const i = reg({ kind: 'img', src: `${A}${file}`, name, by: '브루 4.9.2 화면 · 2026. 11. 29.', chips: ['실제 화면'], note }); return `<button class="thumb card shotbig" data-i="${i}"><img src="${A}${file}" alt="${name}"><span class="tag dark">${tag}</span><span class="zoom">크게 보기</span></button>`; };
+slide('대본부터 한 번에 ① 새로 만들기', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('홈', '새로 만들기'))}<h2>시작하는 길은 <em>여덟 가지</em>입니다</h2><div class="body"><div class="shot2">
+    ${uiShot('vrew-ui-new.jpg', '브루 새로 만들기 창', '새로 만들기를 누르면 나오는 창입니다. 템플릿으로 시작하기에 NEW 표시가 붙어 있습니다.')}
+    <div class="side"><h3>새로 만들기</h3><ul class="optlist">${T2V_START.map(o => `<li class="${o[2] || ''}"><b>${o[0]}${o[2] === 'new' ? '<i>NEW</i>' : ''}</b><span>${o[1]}</span></li>`).join('')}</ul></div>
+  </div>${take(T.t2v_1_take)}</div>`);
+slide('대본부터 한 번에 ② 스타일 · 대본 작성', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기'))}<h2><em>AI 글쓰기 Pro</em>로 대본을 씁니다</h2><div class="body"><div class="shot2">
+    ${uiShot('vrew-ui-t2v-2b.jpg', '대본 작성 단계', '주제와 대본 프롬프트를 적고 AI 글쓰기를 누르거나, 오른쪽 칸에 대본을 직접 적습니다.')}
+    <div class="side"><h3>1 스타일 고르기</h3><div class="chips2">${['스타일 없이 바로 시작', '나만의 비디오 스타일'].concat(T2V_STYLES).map(x => `<span>${x}</span>`).join('')}</div>
+      <h3>2 대본 작성 · AI 글쓰기 Pro</h3><ul class="optlist tight"><li><span>${T.t2v_pro1}</span></li><li><span>${T.t2v_pro2}</span></li><li><span>${T.t2v_pro3}</span></li><li><span>${T.t2v_len}</span></li></ul>
+      <h3>대본 프롬프트 예시 <small>브루 화면의 「예시 보기」</small></h3><div class="asks">${T2V_ASK.map(x => `<button class="ask" data-copy="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
+  </div>${take(T.t2v_2_take)}</div>`);
+slide('대본부터 한 번에 ③ 비디오 꾸미기', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기'))}<h2>마지막에 <em>비디오를 꾸미고</em> 만듭니다</h2><div class="body"><div class="shot2">
+    ${uiShot('vrew-ui-t2v-3.jpg', '비디오 꾸미기 단계', '화면 비율, 자막, AI 목소리, 배경음악, AI 이미지를 정하는 단계입니다.')}
+    <div class="side"><h3>3 비디오 꾸미기</h3><ul class="optlist">${T2V_DECO.map(o => `<li class="${o[2] || ''}"><b>${o[0]}${o[2] === 'new' ? '<i>NEW</i>' : ''}</b><span>${o[1]}</span></li>`).join('')}</ul>
+      ${uiShot('vrew-ui-freq.jpg', '이미지 · 비디오 삽입 빈도', '자주를 고르면 장면이 자주 바뀌고, 가끔을 고르면 한 그림을 오래 보여 줘 그림 크레딧이 줄어듭니다.', '삽입 빈도 선택').replace('shotbig', 'shotsm')}</div>
+  </div>${take(T.t2v_3_take)}</div>`);
+
 // ── AI 배경 음악 두 쪽
 slide('AI 배경 음악 ① 잘 뽑는 요령', 'AI 배경 음악', '', () => {
   const tips = BGM_TIPS.map((t, n) => `<div class="tip"><div class="n">TIP ${n + 1}</div><h4>${t}</h4><p>${T['tip_' + (n + 1)]}</p></div>`).join('');
   return `${head('브루 AI 음악', '', '', path('삽입', '배경 음악', 'AI 음악') + copyBtn(P.bgmGrad, '졸업 영상용 프롬프트 복사'))}<h2>AI 배경 음악, <em>이렇게 적으면</em> 잘 나옵니다</h2><div class="body">
     <div style="display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center">
       <div><div class="formula"><span>어디에 쓸지</span><i>+</i><span>장르</span><i>+</i><span>분위기</span><i>+</i><span>악기</span><i>+</i><span>빠르기(BPM)</span><i>+</i><span>가사 없이 / 있게</span><i>+</i><span>흐름</span></div>
-      <div class="paths" style="margin-top:8px"><span class="chip on">생성 모델 Lyria 3 Pro</span><span class="chip">최대 3분</span><span class="chip">한 곡 150 크레딧</span><span class="chip">프롬프트 2,000자까지</span></div>
+      <div class="paths" style="margin-top:8px"><span class="chip on">Lyria 3 Pro · 최대 3분 · 150 크레딧</span><span class="chip">Lyria 3 Clip · 최대 30초 · 50 크레딧</span><span class="chip">프롬프트 2,000자까지</span></div>
       <p class="src" style="margin-top:8px">${T.bgm_lead} · <a href="${NOTE.music}" target="_blank" rel="noopener">브루 공지 보기</a></p></div><button class="thumb card uishot" data-i="${reg({ kind: 'img', src: `${A}vrew-ui-music.jpg`, name: '브루 AI 음악 창', by: '브루 4.9.1 화면 · 2026. 11. 23.', chips: ['Lyria 3 Pro', '한 곡 150 크레딧'], note: '졸업 축하 프롬프트를 넣고 생성 단추를 누르기 직전의 화면입니다.' })}"><img src="${A}vrew-ui-music.jpg" alt="브루 AI 음악 창"><span class="tag dark">실제 화면</span></button></div>
     <div class="tips">${tips}</div>
     <div class="ready"><div class="bad"><div class="k">이렇게 쓰면 흔들립니다</div><p>신나는 음악 만들어줘</p></div><span class="arrow">→</span>${BGM_READY.map(r => `<div class="good"><div class="k">${r[0]}<span class="okmark">브루 AI 음악 · ${r[3]}</span></div><p>${esc(r[1])}</p><audio controls preload="none" src="${A}${r[2]}"></audio><div class="row2">${copyBtn(r[1], '프롬프트 복사')}<a class="btn ghost" href="${A}${r[2]}" download="브루AI음악_${r[0].replace(/[ ·]+/g, '-')}.mp3">내려받기</a></div></div>`).join('')}</div>
@@ -237,18 +255,31 @@ slide('AI 배경 음악 ② 요즘 쇼츠·릴스 음악', 'AI 배경 음악', '
   </div>`;
 });
 
-// ── 모델 표
-slide('브루 AI 모델 한눈에', '정리', '', () => {
-  const ok = '<span class="okmark">화면 확인</span>';
-  const ir = V_IMG.map(m => `<tr class="${m.pick ? 'pick' : ''} ${m.off ? 'off' : ''}"><td class="nm">${m.pick ? '<span class="dot"></span>' : ''}${m.name}${m.seen ? ok : ''}</td><td class="ds">${m.about}</td><td>${m.ref}</td></tr>`).join('');
-  const vr = V_VID.map(m => `<tr class="${m.pick ? 'pick' : ''}"><td class="nm">${m.pick ? '<span class="dot"></span>' : ''}${m.name}${m.seen ? ok : ''}</td><td>${m.len}</td><td>${m.res}</td><td>${m.ref}</td><td>${m.snd}</td><td class="ds">${m.mode}</td></tr>`).join('');
-  return `${head('정리', '', '', `<span class="chip">${CHECKED}</span>`)}<h2>브루에서 고를 수 있는 <em>AI 모델</em></h2><div class="body"><div class="two">
-    <div class="box"><h3>AI 이미지 <small>삽입 › AI 이미지 · <a href="${NOTE.image}" target="_blank" rel="noopener">공지 2026. 10. 22.</a> · 화면 2026. 11. 23.</small></h3>
-      <table class="table"><thead><tr><th>모델</th><th>잘 맞는 일</th><th>크레딧 (일반 · Low · 3:4)</th></tr></thead><tbody>${ir}</tbody></table></div>
-    <div class="box"><h3>AI 비디오 <small>삽입 › AI 비디오 · <a href="${NOTE.video}" target="_blank" rel="noopener">공지 2026. 8. 25.</a></small></h3>
-      <table class="table"><thead><tr><th>모델</th><th>길이</th><th>화질</th><th>참고 이미지</th><th>소리</th><th>모드</th></tr></thead><tbody>${vr}</tbody></table></div>
+// ── 모델 표 (이미지 · 비디오 각 한 쪽, 브루 4.9.2 화면 2026-11-29)
+const starHtml = n => `<span class="stars" aria-label="품질 ${n}점">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+const nmHtml = m => `${m.pick ? '<span class="dot"></span>' : ''}${m.name}${m.nw ? '<i class="nw">NEW</i>' : ''}${m.more ? '<i class="mr">더보기</i>' : ''}`;
+slide('브루 AI 이미지 모델 10종', '정리', '', () => {
+  const ir = V_IMG.map(m => `<tr class="${m.pick ? 'pick' : ''} ${m.fresh ? 'fresh' : ''}"><td class="nm">${nmHtml(m)}</td><td>${starHtml(m.star)}</td><td class="ds">${m.about}</td><td>${m.q}</td><td>${m.ref}</td><td class="num">${m.cr}</td></tr>`).join('');
+  const shot = reg({ kind: 'img', src: `${A}vrew-ui-models-img.jpg`, name: 'AI 이미지 생성 모델 목록', by: '브루 4.9.2 화면 · 2026. 11. 29.', chips: ['실제 화면'], note: 'Seedream 5.5가 NEW로 올라와 있고 모델마다 품질 별점이 붙어 있습니다.' });
+  return `${head('정리', '', '', `<span class="chip">${CHECKED}</span>`)}<h2>브루에서 고를 수 있는 <em>AI 이미지 모델</em> 10종</h2><div class="body"><div class="mtab">
+    <div class="box"><h3>삽입 › AI 이미지 <small><a href="${NOTE.image}" target="_blank" rel="noopener">공지 2026. 10. 22.</a> · 화면 2026. 11. 29.</small></h3>
+      <table class="table big"><thead><tr><th>모델</th><th>품질</th><th>잘 맞는 일</th><th>품질 선택</th><th>참고 이미지</th><th>크레딧<small>일반 · Low · 3:4</small></th></tr></thead><tbody>${ir}</tbody></table></div>
+    <button class="thumb card shotbig" data-i="${shot}"><img src="${A}vrew-ui-models-img.jpg" alt="AI 이미지 생성 모델 목록"><span class="tag dark">실제 화면</span><span class="zoom">크게 보기</span></button>
   </div>${take(T.model_take)}</div>`;
 });
+slide('브루 AI 비디오 모델 10종', '정리', '', () => {
+  const vr = V_VID.map(m => `<tr class="${m.pick ? 'pick' : ''} ${m.fresh ? 'fresh' : ''}"><td class="nm">${nmHtml(m)}</td><td>${starHtml(m.star)}</td><td>${m.len}</td><td>${m.res}</td><td>${m.ref}</td><td>${m.snd}</td><td class="ds">${m.mode}</td><td class="num">${m.cr}</td></tr>`).join('');
+  return `${head('정리', '', '', `<span class="chip">${CHECKED}</span>`)}<h2>브루에서 고를 수 있는 <em>AI 비디오 모델</em> 10종</h2><div class="body">
+    <div class="box wide"><h3>삽입 › AI 비디오 <small><a href="${NOTE.video}" target="_blank" rel="noopener">공지 2026. 8. 25.</a> · 화면 2026. 11. 29.</small></h3>
+      <table class="table big"><thead><tr><th>모델</th><th>품질</th><th>길이</th><th>화질</th><th>참고 이미지</th><th>소리</th><th>모드</th><th>크레딧<small>처음 설정 · 괄호는 정가</small></th></tr></thead><tbody>${vr}</tbody></table></div>
+    ${take(T.vmodel_take)}</div>`;
+});
+
+// ── 이번에 달라진 것
+slide('달라진 것 ① 브루 4.9.2', '새 소식', '', () => `${head('새 소식', '', '', `<span class="chip">${CHECKED}</span><a class="btn ghost" href="${NOTE.music}" target="_blank" rel="noopener">4.9.0 공지</a>`)}<h2>브루에서 <em>달라진 것</em> <small>앱 화면과 업데이트 공지</small></h2><div class="body">
+    <div class="ups">${UP_APP.map(u => `<div class="up ${u[2] === '화면' ? 'seen' : ''}"><div class="k">${u[0]}<i>${u[2]}</i></div><p>${u[1]}</p></div>`).join('')}</div>${take(T.up_1_take)}</div>`);
+slide('달라진 것 ② 12월의 요금·정책', '새 소식', '', () => `${head('새 소식', '', '', `<a class="btn ghost" href="${NOTE.plan}" target="_blank" rel="noopener">요금제 공지</a><a class="btn ghost" href="${NOTE.faq}" target="_blank" rel="noopener">자주 묻는 질문</a><a class="btn ghost" href="${NOTE.voice}" target="_blank" rel="noopener">목소리 공지</a>`)}<h2><em>12월</em>부터 바뀌는 요금과 정책</h2><div class="body">
+    <div class="ups pol">${UP_POLICY.map(u => `<div class="up"><div class="k">${u[1]}<i>${u[0]}</i></div><p>${u[2]}</p></div>`).join('')}</div>${take(T.up_2_take)}</div>`);
 
 // ── 내려받기
 slide('자료 내려받기', '정리', '', () => {
