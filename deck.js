@@ -87,11 +87,10 @@ slide('1단계 ① 주인공 프롬프트', '1단계 주인공', '', () => {
 });
 
 // ── 1단계 ② 같은 프롬프트, 브루 모델 9종 (두 쪽)
-const heroCard = h => { const i = reg({ kind: 'img', src: `${A}vh-${h.key}.jpg`, name: `어린 왕자 · ${h.name}`, by: `브루 AI 이미지 · ${h.name}`, chips: ['일반 · Low · 3:4', `${h.cr} 크레딧`, '브루에서 직접 생성'], note: h.note, prompt: P.imgNoTitle });
-  return `<button class="card hero ${h.pick ? 'pick' : ''}" data-i="${i}"><div class="media"><img src="${A}vh-${h.key}.jpg" alt="${h.name}로 뽑은 어린 왕자">${h.pick ? '<span class="tag">주인공으로 고름</span>' : ''}<span class="zoom">크게 보기</span></div><div class="txt"><div class="name">${h.name}<span class="cr">${h.cr} 크레딧</span></div><div class="note">${h.note}</div></div></button>`; };
-slide('1단계 ② 같은 프롬프트, 브루 모델 9종 (가)', '1단계 주인공', '', () => `${head('1단계 · 주인공 캐릭터', '프롬프트 · 일반 · Low · 3:4', '모델', pbtn('아홉 모델에 넣은 프롬프트', P.imgNoTitle))}<h2>같은 프롬프트, <em>브루 모델 9종</em> <small>GPT Image 계열</small></h2><div class="body"><div class="heroes n5">${HEROES.slice(0, 5).map(heroCard).join('')}</div>${take(T.cmp_take)}</div>`);
-slide('1단계 ② 같은 프롬프트, 브루 모델 9종 (나)', '1단계 주인공', '', () => `${head('1단계 · 주인공 캐릭터', '프롬프트 · 일반 · Low · 3:4', '모델', pbtn('아홉 모델에 넣은 프롬프트', P.imgNoTitle))}<h2>같은 프롬프트, <em>브루 모델 9종</em> <small>그 밖의 모델</small></h2><div class="body"><div class="heroes n4">${HEROES.slice(5).map(heroCard).join('')}
-    <div class="side"><h3>고르는 기준</h3><p>${T.cmp_side1}</p><p>${T.cmp_side2}</p><p>${T.cmp_side3}</p></div></div>${take(T.cmp_take2)}</div>`);
+const heroCard = h => { const i = reg({ kind: 'img', src: `${A}vh-${h.key}.jpg`, name: `어린 왕자 · ${h.name}`, by: `브루 AI 이미지 · ${h.name}`, chips: ['일반 · 3:4', `${h.cr} 크레딧`, '브루에서 직접 생성'], note: h.note, prompt: P.imgNoTitle });
+  return `<button class="card hero ${h.pick ? 'pick' : ''}" data-i="${i}"><div class="media"><img src="${A}vh-${h.key}.jpg" alt="${h.name}로 뽑은 어린 왕자">${h.pick ? '<span class="tag">주인공으로 고름</span>' : ''}<span class="zoom">크게 보기</span></div><div class="txt"><div class="name">${h.name}${h.nw ? '<i class="nw2">NEW</i>' : ''}<span class="cr">${h.cr} 크레딧</span></div><div class="note">${h.note}</div></div></button>`; };
+slide('1단계 ② 같은 프롬프트, 브루 모델 10종 (가)', '1단계 주인공', '', () => `${head('1단계 · 주인공 캐릭터', '프롬프트 · 일반 · 3:4', '모델', pbtn('열 모델에 넣은 프롬프트', P.imgNoTitle))}<h2>같은 프롬프트, <em>브루 모델 10종</em> <small>GPT Image 계열</small></h2><div class="body"><div class="heroes n5">${HEROES.slice(0, 5).map(heroCard).join('')}</div>${take(T.cmp_take)}</div>`);
+slide('1단계 ② 같은 프롬프트, 브루 모델 10종 (나)', '1단계 주인공', '', () => `${head('1단계 · 주인공 캐릭터', '프롬프트 · 일반 · 3:4', '모델', pbtn('열 모델에 넣은 프롬프트', P.imgNoTitle))}<h2>같은 프롬프트, <em>브루 모델 10종</em> <small>그 밖의 모델</small></h2><div class="body"><div class="heroes n5">${HEROES.slice(5).map(heroCard).join('')}</div>${take(T.cmp_take2)}</div>`);
 
 // ── 1단계 ③ 캐릭터 시트
 slide('1단계 ③ 캐릭터 시트', '1단계 주인공', '', () => {
@@ -222,8 +221,8 @@ slide('대본부터 한 번에 ① 새로 만들기', '대본부터 한 번에',
     ${uiShot('vrew-ui-new.jpg', '브루 새로 만들기 창', '새로 만들기를 누르면 나오는 창입니다. 템플릿으로 시작하기에 NEW 표시가 붙어 있습니다.')}
     <div class="side"><h3>새로 만들기</h3><ul class="optlist">${T2V_START.map(o => `<li class="${o[2] || ''}"><b>${o[0]}${o[2] === 'new' ? '<i>NEW</i>' : ''}</b><span>${o[1]}</span></li>`).join('')}</ul></div>
   </div>${take(T.t2v_1_take)}</div>`);
-slide('대본부터 한 번에 ② 스타일 · 대본 작성', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기'))}<h2><em>AI 글쓰기 Pro</em>로 대본을 씁니다</h2><div class="body"><div class="shot2">
-    ${uiShot('vrew-ui-t2v-2b.jpg', '대본 작성 단계', '주제와 대본 프롬프트를 적고 AI 글쓰기를 누르거나, 오른쪽 칸에 대본을 직접 적습니다.')}
+slide('대본부터 한 번에 ② 스타일 · 대본 작성', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기') + copyBtn(P.t2vAsk, '넣은 대본 프롬프트 복사') + copyBtn(P.t2vOut, 'AI가 쓴 대본 복사'))}<h2><em>AI 글쓰기 Pro</em>로 대본을 씁니다</h2><div class="body"><div class="shot2">
+    ${uiShot('vrew-ui-t2v-2c.jpg', 'AI 글쓰기 Pro가 쓴 대본', `주제: ${P.t2vTopic} / 대본 프롬프트: ${P.t2vAsk} / 글자 수 300자 설정 → 240자`, 'AI 글쓰기 결과')}
     <div class="side"><h3>1 스타일 고르기</h3><div class="chips2">${['스타일 없이 바로 시작', '나만의 비디오 스타일'].concat(T2V_STYLES).map(x => `<span>${x}</span>`).join('')}</div>
       <h3>2 대본 작성 · AI 글쓰기 Pro</h3><ul class="optlist tight"><li><span>${T.t2v_pro1}</span></li><li><span>${T.t2v_pro2}</span></li><li><span>${T.t2v_pro3}</span></li><li><span>${T.t2v_len}</span></li></ul>
       <h3>대본 프롬프트 예시 <small>브루 화면의 「예시 보기」</small></h3><div class="asks">${T2V_ASK.map(x => `<button class="ask" data-copy="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>

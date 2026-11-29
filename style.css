@@ -750,3 +750,6 @@ h2 small { font-size: 20px; font-weight: 600; color: var(--text-2); margin-left:
 .ups.pol .up .k { font-size: 22px; line-height: 30px; }
 .ups.pol .up p { font-size: 17.5px; line-height: 28px; }
 .ups .up i { font-size: 12px; line-height: 20px; }
+
+/* v21 */
+.heroes .card.hero .nw2 { font-style: normal; font-size: 11px; line-height: 18px; font-weight: 700; border-radius: 999px; padding: 0 7px; margin-right: auto; margin-left: 2px; color: #FF8016; background: #FEF0BA; letter-spacing: 0; }
