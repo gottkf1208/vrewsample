@@ -213,8 +213,8 @@ P.t2vOut = '먼 먼 작은 별을 떠나온 어린 왕자가 너희를 위해 �
 const OV_STEPS = [
   { go: '2단계', step: '먼저', kind: '사람', who: 'human', t: '기획', d: 'ov_1', pr: '', models: 'AI 글쓰기 Pro가 대본 초안을 도울 수 있습니다', cr: 0 },
   { go: '1단계', step: '1단계', kind: '이미지 AI', who: 'ai', t: '캐릭터', d: 'ov_2', pr: '무엇을 · 어디서 · 그림체', models: 'GPT Image 2.6 · Seedream 5.5 · Nano Banana 2.1 등 10종', cr: 20 },
-  { go: '2단계 ②', step: '2단계', kind: '이미지 AI', who: 'ai', t: '장면 콘티', d: 'ov_3', pr: '배경 · 주인공 · 구도', models: '같은 이미지 모델 + 참고 이미지', cr: 40 },
-  { go: '3단계', step: '3단계', kind: '비디오 AI', who: 'ai', t: '움직임', d: 'ov_4', pr: '장면별 카메라 움직임', models: 'Seedance 2.5 · Veo 3.1 · Kling v3 등 10종', cr: 1800 },
+  { go: '2단계 ②', step: '2단계', kind: '이미지 AI', who: 'ai', t: '장면 콘티', ref: '참고 이미지 · 캐릭터 시트', d: 'ov_3', pr: '배경 · 주인공 · 구도', models: '같은 이미지 모델 + 참고 이미지', cr: 40 },
+  { go: '3단계', step: '3단계', kind: '비디오 AI', who: 'ai', t: '움직임', ref: '참고 이미지 · 장면 콘티 4장', d: 'ov_4', pr: '장면별 카메라 움직임', models: 'Seedance 2.5 · Veo 3.1 · Kling v3 등 10종', cr: 1800 },
   { go: '4단계', step: '4단계', kind: '음성 · 음악 AI', who: 'ai', t: '소리 · 자막 · 편집', d: 'ov_5', pr: '분위기 · 악기 · 빠르기', models: 'AI 목소리 · Lyria 3 Pro', cr: 156 },
 ];
 const OV_TOTAL = 2016;
