@@ -61,6 +61,41 @@ slide('표지', '시작', 'cover', () => {
   </div></div>`;
 });
 
+// ── 개요: AI 영상은 이렇게 만듭니다 (도식)
+slide('AI 영상 제작 개요', '시작', '', () => {
+  const media = [
+    `<div class="ov-note"><b>졸업하는 6학년에게</b><span>20초 · 가로 16:9 · 네 장면</span><span>어린 왕자가 종이비행기를 타고 교실을 떠나 자기 별로 갑니다</span></div>`,
+    `<img src="${A}vh-sheet.jpg" alt="어린 왕자 캐릭터 시트">`,
+    `<div class="ov-4">${[1, 2, 3, 4].map(n => `<img src="${A}cut-${n}.jpg" alt="">`).join('')}</div>`,
+    `<video data-src="${A}egg-layered.mp4#t=6" muted loop playsinline preload="none"></video>`,
+    `<video data-src="${A}final.mp4#t=15.6" muted loop playsinline preload="none"></video>`,
+  ];
+  const card = (o, i) => `<button class="card ov-card ${o.who}" data-go="${o.go}">
+      <div class="ov-top"><span class="st">${o.step}</span><span class="kd">${o.kind}</span></div>
+      <div class="ov-media">${media[i]}</div>
+      <h3>${o.t}</h3><p>${T[o.d]}</p>
+      <div class="ov-meta">${o.pr ? `<span class="pr"><i>프롬프트</i>${o.pr}</span>` : `<span class="pr none"><i>사람이 정합니다</i></span>`}<span class="md">${o.models}</span></div>
+      <div class="ov-cr ${o.cr >= 1000 ? 'big' : ''}"><b>${o.cr.toLocaleString('en-US')}</b><span>크레딧</span></div>
+    </button>`;
+  const pct = n => Math.round(n / OV_TOTAL * 1000) / 10;
+  const seg = [['그림', 60, 'a'], ['움직임', 1800, 'b'], ['소리', 156, 'c']];
+  return `${head('시작하기 전에', '', '', `<span class="chip">카드를 누르면 그 단계로 갑니다</span>`)}<h2>AI 영상은 <em>이렇게</em> 만듭니다</h2><div class="body"><div class="ov">
+    <div class="ov-flow">
+      <div class="ov-core"><div class="ov-corelabel">${T.ov_core}</div><div class="ov-corein">${card(OV_STEPS[0], 0)}<span class="ov-arr"></span>${card(OV_STEPS[1], 1)}</div></div>
+      <span class="ov-arr lab"><i>참고 이미지</i></span>${card(OV_STEPS[2], 2)}
+      <span class="ov-arr lab"><i>참고 이미지</i></span>${card(OV_STEPS[3], 3)}
+      <span class="ov-arr"></span>${card(OV_STEPS[4], 4)}
+    </div>
+    <div class="ov-row2">
+      <div class="ov-box credit"><div class="ov-h">이 20초 영상에 든 크레딧 ${OV_TOTAL.toLocaleString('en-US')}</div><div class="ov-big">${T.ov_credit_big}</div>
+        <div class="ov-bar">${seg.map(x => `<span class="${x[2]}" style="flex:${Math.max(x[1], 170)}"><b>${x[0]}</b> ${x[1].toLocaleString('en-US')} · ${pct(x[1])}%</span>`).join('')}</div>
+        <p>${T.ov_credit_note}</p></div>
+      <div class="ov-box prompt"><div class="ov-h">프롬프트</div><div class="ov-big">${T.ov_prompt_big}</div><p>${T.ov_prompt_note}</p></div>
+      <div class="ov-box vrew"><div class="ov-h">브루를 쓰는 이유</div><div class="ov-big">${T.ov_vrew_big}</div><p>${T.ov_vrew}</p></div>
+    </div>
+  </div></div>`;
+});
+
 // ── 만드는 순서
 slide('만드는 순서', '시작', '', () => {
   const st = (go, n, ic, t, d, paths, m) => `<button class="card" data-go="${go}"><div class="media">${m}</div><div class="txt"><div class="n">${icon(ic, 34)}<span>${n}</span></div><h3>${t}</h3><p>${d}</p><div class="paths">${paths}</div></div></button>`;
