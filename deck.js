@@ -215,19 +215,19 @@ slide('완성 · 졸업 축하 영상', '4단계 완성', '', () => {
   </div></div>`;
 });
 
-// ── 대본부터 한 번에: 텍스트로 비디오 만들기 (브루 4.9.2 화면, 2026-11-29)
+// ── 텍스트로 비디오 만들기 (브루 4.9.2 화면, 2026-11-29)
 const uiShot = (file, name, note, tag = '실제 화면') => { const i = reg({ kind: 'img', src: `${A}${file}`, name, by: '브루 4.9.2 화면 · 2026. 11. 29.', chips: ['실제 화면'], note }); return `<button class="thumb card shotbig" data-i="${i}"><img src="${A}${file}" alt="${name}"><span class="tag dark">${tag}</span><span class="zoom">크게 보기</span></button>`; };
-slide('대본부터 한 번에 ① 새로 만들기', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('홈', '새로 만들기'))}<h2>시작하는 길은 <em>여덟 가지</em>입니다</h2><div class="body"><div class="shot2">
+slide('① 새로 만들기 창', '텍스트로 비디오 만들기', '', () => `${head('텍스트로 비디오 만들기', '', '', path('홈', '새로 만들기'))}<h2>새로 만들기에는 <em>여덟 가지</em>가 있습니다</h2><div class="body"><div class="shot2">
     ${uiShot('vrew-ui-new.jpg', '브루 새로 만들기 창', '새로 만들기를 누르면 나오는 창입니다. 템플릿으로 시작하기에 NEW 표시가 붙어 있습니다.')}
     <div class="side"><h3>새로 만들기</h3><ul class="optlist">${T2V_START.map(o => `<li class="${o[2] || ''}"><b>${o[0]}${o[2] === 'new' ? '<i>NEW</i>' : ''}</b><span>${o[1]}</span></li>`).join('')}</ul></div>
   </div>${take(T.t2v_1_take)}</div>`);
-slide('대본부터 한 번에 ② 스타일 · 대본 작성', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기') + copyBtn(P.t2vAsk, '넣은 대본 프롬프트 복사') + copyBtn(P.t2vOut, 'AI가 쓴 대본 복사'))}<h2><em>AI 글쓰기 Pro</em>로 대본을 씁니다</h2><div class="body"><div class="shot2">
+slide('② 스타일 고르기 · 대본 작성', '텍스트로 비디오 만들기', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기') + copyBtn(P.t2vAsk, '넣은 대본 프롬프트 복사') + copyBtn(P.t2vOut, 'AI가 쓴 대본 복사'))}<h2><em>AI 글쓰기 Pro</em>로 대본을 씁니다</h2><div class="body"><div class="shot2">
     ${uiShot('vrew-ui-t2v-2c.jpg', 'AI 글쓰기 Pro가 쓴 대본', `주제: ${P.t2vTopic} / 대본 프롬프트: ${P.t2vAsk} / 글자 수 300자 설정 → 240자`, 'AI 글쓰기 결과')}
     <div class="side"><h3>1 스타일 고르기</h3><div class="chips2">${['스타일 없이 바로 시작', '나만의 비디오 스타일'].concat(T2V_STYLES).map(x => `<span>${x}</span>`).join('')}</div>
       <h3>2 대본 작성 · AI 글쓰기 Pro</h3><ul class="optlist tight"><li><span>${T.t2v_pro1}</span></li><li><span>${T.t2v_pro2}</span></li><li><span>${T.t2v_pro3}</span></li><li><span>${T.t2v_len}</span></li></ul>
       <h3>대본 프롬프트 예시 <small>브루 화면의 「예시 보기」</small></h3><div class="asks">${T2V_ASK.map(x => `<button class="ask" data-copy="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>
   </div>${take(T.t2v_2_take)}</div>`);
-slide('대본부터 한 번에 ③ 비디오 꾸미기', '대본부터 한 번에', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기'))}<h2>마지막에 <em>비디오를 꾸미고</em> 만듭니다</h2><div class="body"><div class="shot2">
+slide('③ 비디오 꾸미기', '텍스트로 비디오 만들기', '', () => `${head('텍스트로 비디오 만들기', '', '', path('새로 만들기', '텍스트로 비디오 만들기'))}<h2>마지막에 <em>비디오를 꾸미고</em> 만듭니다</h2><div class="body"><div class="shot2">
     ${uiShot('vrew-ui-t2v-3.jpg', '비디오 꾸미기 단계', '화면 비율, 자막, AI 목소리, 배경음악, AI 이미지를 정하는 단계입니다.')}
     <div class="side"><h3>3 비디오 꾸미기</h3><ul class="optlist">${T2V_DECO.map(o => `<li class="${o[2] || ''}"><b>${o[0]}${o[2] === 'new' ? '<i>NEW</i>' : ''}</b><span>${o[1]}</span></li>`).join('')}</ul>
       ${uiShot('vrew-ui-freq.jpg', '이미지 · 비디오 삽입 빈도', '자주를 고르면 장면이 자주 바뀌고, 가끔을 고르면 한 그림을 오래 보여 줘 그림 크레딧이 줄어듭니다.', '삽입 빈도 선택').replace('shotbig', 'shotsm')}</div>
@@ -292,11 +292,6 @@ slide('자료 내려받기', '정리', '', () => {
     <div class="dlcard wide"><div class="txt"><h3>${icon('download', 30)} 브루 AI 음악 9곡</h3><p>브루 AI 음악으로 만든 연주곡. 눌러서 받습니다.</p><div class="row" style="flex-wrap:wrap;gap:6px">${BGM_SAMPLES.map(x => `<a class="btn ghost sm" href="${A}${x.src}" download="브루AI음악_${BGM_TYPES[x.type].name.replace(/[ ·]+/g, '-')}.mp3">${BGM_TYPES[x.type].name}</a>`).join('')}</div></div></div>
   </div>${take(T.dl_take)}</div>`;
 });
-
-// ── 확인 기록
-slide('확인 기록', '정리', '', () => `${head('정리', '', '', `<span class="chip">${CHECKED}</span>`)}<h2>이렇게 <em>확인했습니다</em></h2><div class="body"><div class="soon one">
-    <div class="box"><ul><li>${T.rec_1}</li><li>${T.rec_2}</li><li>${T.rec_3}</li><li>${T.rec_4}</li><li>${T.rec_6}</li><li>${T.rec_5}</li></ul></div>
-  </div></div>`);
 
 // ── 마지막 장: COMING SOON (표지와 같은 어두운 전체 화면, 쿼카 모션랩 「글자 사이로 통과」)
 slide('COMING SOON', '정리', 'cover soonc', () => `<iframe class="lab" data-src="soon.html" data-replay title="COMING SOON 모션 따라 하기 · 춤 따라 하기" scrolling="no" tabindex="-1"></iframe>
