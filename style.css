@@ -825,3 +825,20 @@ h2 small { font-size: 20px; font-weight: 600; color: var(--text-2); margin-left:
 .ov-chev::after { content: ''; position: absolute; left: 11px; top: 10.5px; width: 7px; height: 7px; border-top: 2px solid #798386; border-right: 2px solid #798386; transform: rotate(45deg); }
 .ov-media { position: relative; }
 .ov-ref { position: absolute; left: 8px; bottom: 8px; font-size: 11.5px; line-height: 20px; font-weight: 700; color: #fff; background: rgba(16, 18, 20, .74); border-radius: 999px; padding: 0 9px; }
+
+/* v28: 브루 5.0 — 공식 영상 + 정리 */
+.shot2.v5 { grid-template-columns: 860px 1fr; }
+.ytcol { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ytbox { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #101214; border: 1px solid var(--line); }
+.ytbox iframe { width: 100%; height: 100%; border: 0; display: block; }
+.ytrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.okmark.soon { margin: 0; }
+.ytcol .src { margin: 0; font-size: 13.5px; line-height: 20px; color: var(--text-2); }
+.optlist.num li { grid-template-columns: 30px 1fr; align-items: start; }
+.optlist.num li b { width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--brand-text); font-size: 13px; line-height: 24px; text-align: center; }
+.shot2.v5 .optlist li { font-size: 15px; line-height: 23px; padding: 9px 0; }
+.shot2.v5 .optlist:not(.num) li { grid-template-columns: 150px 1fr; }
+/* v28b */
+.shot2.v5 .optlist li { font-size: 16.5px; line-height: 25px; padding: 11px 0; }
+.shot2.v5 .optlist:not(.num) li { grid-template-columns: 172px 1fr; }
+.shot2.v5 .side h3 { font-size: 20px; line-height: 28px; }

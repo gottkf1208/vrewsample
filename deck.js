@@ -307,8 +307,18 @@ slide('브루 AI 비디오 모델 10종', '정리', '', () => {
 // ── 이번에 달라진 것
 slide('달라진 것 ① 브루 4.9.2', '새 소식', '', () => `${head('새 소식', '', '', `<span class="chip">${CHECKED}</span><a class="btn ghost" href="${NOTE.music}" target="_blank" rel="noopener">4.9.0 공지</a>`)}<h2>브루에서 <em>달라진 것</em> <small>앱 화면과 업데이트 공지</small></h2><div class="body">
     <div class="ups">${UP_APP.map(u => `<div class="up ${u[2] === '화면' ? 'seen' : ''}"><div class="k">${u[0]}<i>${u[2]}</i></div><p>${u[1]}</p></div>`).join('')}</div>${take(T.up_1_take)}</div>`);
-slide('달라진 것 ② 12월의 요금·정책', '새 소식', '', () => `${head('새 소식', '', '', `<a class="btn ghost" href="${NOTE.plan}" target="_blank" rel="noopener">요금제 공지</a><a class="btn ghost" href="${NOTE.faq}" target="_blank" rel="noopener">자주 묻는 질문</a><a class="btn ghost" href="${NOTE.voice}" target="_blank" rel="noopener">목소리 공지</a>`)}<h2><em>12월</em>부터 바뀌는 요금과 정책</h2><div class="body">
+slide('달라진 것 ② 12월에 바뀌는 것', '새 소식', '', () => `${head('새 소식', '', '', `<a class="btn ghost" href="${NOTE.plan}" target="_blank" rel="noopener">요금제 공지</a><a class="btn ghost" href="${NOTE.faq}" target="_blank" rel="noopener">자주 묻는 질문</a><a class="btn ghost" href="${NOTE.voice}" target="_blank" rel="noopener">목소리 공지</a>`)}<h2><em>12월</em>에 바뀌는 것 <small>브루 5.0, 요금, 정책</small></h2><div class="body">
     <div class="ups pol">${UP_POLICY.map(u => `<div class="up"><div class="k">${u[1]}<i>${u[0]}</i></div><p>${u[2]}</p></div>`).join('')}</div>${take(T.up_2_take)}</div>`);
+
+// ── 브루 5.0 (2026-12-01 예정) — 공식 영상 기준, 화면 확인 전
+const yt = v => `<div class="ytbox"><iframe data-yt="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${v.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="ytrow"><span class="okmark soon">브루 공식 영상 · 2026. 11. 30.</span><a class="btn ghost" href="https://youtu.be/${v.id}" target="_blank" rel="noopener">유튜브에서 보기</a></div>`;
+const v5Slide = (title, h2, v, takeKey, numbered) => slide(title, '브루 5.0', '', () => `${head('브루 5.0', '', '', `<span class="chip on">2026. 12. 1. 업데이트 예정</span><span class="chip">공식 영상 기준 · 화면 확인 전</span>`)}<h2>${h2}</h2><div class="body"><div class="shot2 v5">
+    <div class="ytcol">${yt(v)}<p class="src">${T.v5_note}</p></div>
+    <div class="side"><h3>${v.name}</h3><ul class="optlist ${numbered ? 'num' : ''}">${v.rows.map(r => `<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ul></div>
+  </div>${take(T[takeKey])}</div>`);
+v5Slide('브루 5.0 ① 홈과 왼쪽 메뉴', '브루 5.0은 켜면 <em>홈</em>이 먼저 열립니다', V5.home, 'v5_home_take', false);
+v5Slide('브루 5.0 ② 브루 에이전트', '<em>브루 에이전트</em>와 채팅으로 영상을 만듭니다', V5.agent, 'v5_agent_take', true);
+v5Slide('브루 5.0 ③ 슈퍼 프로듀서', '<em>슈퍼 프로듀서</em>는 아이디어만 받아 끝까지 만듭니다', V5.sp, 'v5_sp_take', true);
 
 // ── 내려받기
 slide('자료 내려받기', '정리', '', () => {
@@ -451,6 +461,7 @@ go(parseInt(location.hash.slice(1)) || 1, false);
 // 표지의 모션랩 장면(iframe): 보일 때 불러오고, 그 안의 키·마우스를 덱으로 넘긴다
 function playVideos(root, on) {
   $$('video[data-src]', root).forEach(v => { if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); });
+  $$('iframe[data-yt]', root).forEach(f => { if (on) { if (!f.getAttribute('src')) f.src = f.dataset.yt; } else if (f.getAttribute('src')) f.removeAttribute('src'); });
   $$('iframe[data-src]', root).forEach(f => { if (on && (!f.getAttribute('src') || f.dataset.replay !== undefined)) { f.addEventListener('load', () => hookFrame(f), { once: true }); f.src = f.dataset.src; } });
 }
 function hookFrame(f) {
